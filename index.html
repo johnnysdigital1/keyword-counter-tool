@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keyword Counter Tool</title>
+</head>
+<body>
+  <h1>Keyword Counter Tool</h1>
+  <textarea id="textInput" rows="8" cols="50" placeholder="Paste your text here..."></textarea>
+  <br><br>
+  <input type="text" id="keywordInput" placeholder="Enter keyword">
+  <button onclick="countKeyword()">Count</button>
+  <p id="result"></p>
+
+  <script>
+    function countKeyword() {
+      let text = document.getElementById("textInput").value.toLowerCase();
+      let keyword = document.getElementById("keywordInput").value.toLowerCase();
+      let count = (text.match(new RegExp(keyword, "g")) || []).length;
+      document.getElementById("result").innerText = 
+        `The keyword "${keyword}" appears ${count} times.`;
+    }
+  </script>
+
+  <footer>
+    <p>Tool by <a href="https://johnnysdigital.com/" target="_blank">Johnny's Digital</a></p>
+  </footer>
+</body>
+</html>
